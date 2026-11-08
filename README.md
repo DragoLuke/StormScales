@@ -31,9 +31,9 @@ StormScales is a Linux toolkit built around the SAME/EAS protocol. It can:
 
 **False or deceptive EAS transmissions** [47 CFR § 11.45](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-11/section-11.45): (a) "No person may transmit or cause to transmit the EAS codes or Attention Signal, or a recording or simulation thereof, in any circumstance other than in an actual National, State or Local Area emergency or authorized test of the EAS." The files produced by `eas_generator.py` exist for isolated lab testing and education only. These files are not authorized for broadcast.
 
-**Criminal penalties** [47 USC 501](https://uscode.house.gov/quicksearch/get.plx?title=47&section=501): Willful and knowing violations are punishable by a fine of up to $10,000 and/or imprisonment for up to one year, or both; a second or subsequent conviction raises the maximum imprisonment to two years.
+**Criminal penalties** [47 USC § 501](https://uscode.house.gov/quicksearch/get.plx?title=47&section=501): Willful and knowing violations are punishable by a fine of up to $10,000 and/or imprisonment for up to one year, or both; a second or subsequent conviction raises the maximum imprisonment to two years.
 
-**Civil forfeiture** [47 USC 503](https://uscode.house.gov/quicksearch/get.plx?title=47&section=503): The FCC may additionally impose forfeiture penalties of up to $10,000 per violation or per day of a continuing violation, capped at $75,000.
+**Civil forfeiture** [47 USC § 503](https://uscode.house.gov/quicksearch/get.plx?title=47&section=503): The FCC may additionally impose forfeiture penalties of up to $10,000 per violation or per day of a continuing violation, capped at $75,000.
 
 All EAS protocol specifications and frequencies are documented in [47 CFR Part 11](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-11).
 
