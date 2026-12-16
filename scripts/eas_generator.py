@@ -786,7 +786,7 @@ def discover_state_files() -> List[str]:
     """Find all available state definition files in state_data directory."""
     if not STATE_DATA_DIRECTORY.is_dir():
         log_warn(f"State directory not found: {STATE_DATA_DIRECTORY}")
-        log_warn("Run eas_fips_setup.sh first to generate state files")
+        log_warn("Run fips_data_gen.sh first to generate state files")
         return []
 
     state_files = []
@@ -1086,7 +1086,7 @@ def main() -> None:
     if not available_states:
         log_error("No state data files found!")
         log_warn(f"Expected data in: {STATE_DATA_DIRECTORY}")
-        log_warn("Run eas_fips_setup.sh to generate state files")
+        log_warn("Run fips_data_gen.sh to generate state files")
         sys.exit(1)
 
     log_info(f"Found {len(available_states)} state data file(s)")
