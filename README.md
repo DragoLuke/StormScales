@@ -6,7 +6,7 @@
 [![Python](https://img.shields.io/badge/Python-3.x-orange.svg)](https://www.python.org/)
 [![Bash](https://img.shields.io/badge/Bash-Shell%20Script-4EAA25.svg)](https://www.gnu.org/software/bash/)
 [![AI-Assisted](https://img.shields.io/badge/Development-Proton%20Lumo%202.0%20MAX-purple.svg)](https://proton.me/lumo)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Debian%20%7C%20DragonOS-green.svg)](https://sourceforge.net/projects/dragonos-focal/)
+[![Platform](https://img.shields.io/badge/Platform-Linux-green.svg)](https://kernel.org/)
 [![Made in Montana](https://img.shields.io/badge/%E2%9D%A4-Made%20in%20Montana-2C5F2D.svg)](https://visitmt.com/montana)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-yellow?style=flat&logo=buy-me-a-coffee)](https://buymeacoffee.com/dragoluke)
 
@@ -29,11 +29,11 @@ StormScales is a Linux toolkit built around the SAME/EAS protocol. It can:
 > The 162.400–162.550 MHz band is allocated to NOAA Weather Radio (NWR), which participates in the Emergency Alert System (EAS). Transmitting on these frequencies without FCC authorization is a federal offense. 
 > Never use the output files of `eas_generator.py` or `eas_capture_converter.py` (.wav → .iq) to transmit on real NWR frequencies. The `eas_monitor.sh` and `noaa_nwr_live_listen.sh` scripts are receive-only (RX).
 
-**False or deceptive EAS transmissions** [47 CFR § 11.45](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-11/section-11.45): (a) "No person may transmit or cause to transmit the EAS codes or Attention Signal, or a recording or simulation thereof, in any circumstance other than in an actual National, State or Local Area emergency or authorized test of the EAS." The files produced by `eas_generator.py` and `eas_capture_converter.py` exist for isolated lab testing and education only. These files are not authorized for broadcast.
+**False or deceptive EAS transmissions** [47 CFR § 11.45](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-11/section-11.45): (a) "No person may transmit or cause to transmit the EAS codes or Attention Signal, or a recording or simulation thereof, in any circumstance other than in an actual National, State or Local Area emergency or authorized test of the EAS."
 
-**Criminal penalties** [47 USC § 501](https://uscode.house.gov/quicksearch/get.plx?title=47&section=501): Willful and knowing violations are punishable by a fine of up to $10,000 and/or imprisonment for up to one year, or both; a second or subsequent conviction raises the maximum imprisonment to two years.
+**Criminal penalties** [47 USC § 501](https://uscode.house.gov/us/usc/t47/s501/): Willful and knowing violations are punishable by a fine of up to $10,000 and/or imprisonment for up to one year, or both; a second or subsequent conviction raises the maximum imprisonment to two years.
 
-**Civil forfeiture** [47 USC § 503](https://uscode.house.gov/quicksearch/get.plx?title=47&section=503): The FCC may additionally impose forfeiture penalties of up to $10,000 per violation or per day of a continuing violation, capped at $75,000.
+**Civil forfeiture** [47 USC § 503](https://uscode.house.gov/us/usc/t47/s503/): The FCC may additionally impose forfeiture penalties of up to $10,000 per violation or per day of a continuing violation, capped at $75,000.
 
 All EAS protocol specifications and frequencies are documented in [47 CFR Part 11](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-11).
 
@@ -46,7 +46,7 @@ This software is provided "**AS IS**" without warranty of any kind, express or i
 
 Users are solely responsible for complying with all applicable local, state, and federal laws. The author does not endorse or encourage unauthorized transmission on protected frequencies and expressly disclaims any liability resulting from improper use of the generated output files.
 
-This project was created for educational and research purposes only, and as a practical way to alert users of local EAS activity — it's not just an EAS alert generator, but also a real-time EAS monitoring and notification system. Don't be a [SKID](https://streetslang.com/glossary/skid/)
+This project was created for educational and research purposes only, and as a practical way to alert users of local EAS activity — it's not just an EAS alert generator, but also a real-time EAS monitoring and notification system.
 
 ---
 
@@ -94,44 +94,58 @@ This project was created for educational and research purposes only, and as a pr
 
 | Component | Purpose |
 |-----------|---------|
-| RTL-SDR (V3) or Any RTL2832U-based dongle | For RX scripts
+| RTL-SDR (V3) or Any RTL2832U-based dongle | For RX scripts |
 
 ### Optional Hardware Requirements
 
 | Component | Purpose |
 |-----------|---------|
-| HackRF One or Pro | SAME/EAS transmission
-| 2× 30dB attenuators | Prevent receiver overload
-| 2 foot RG316 coax cable | Controlled isolated TX routing
+| HackRF One or Pro | SAME/EAS transmission |
+| 2× 30dB attenuators | Prevent receiver overload |
+| 2 foot RG316 coax cable | Controlled isolated TX routing |
+
+### Software Requirements
+
+| Component | Purpose |
+|-----------|---------|
+| `rtl-sdr` | RF capture from RTL-SDR hardware (`eas_monitor.sh`, `noaa_nwr_live_listen.sh`) |
+| `multimon-ng` | SAME/EAS header decoding (`eas_monitor.sh`, `eas_generator.py`) |
+| `sox` | Audio processing and WAV conversion (`eas_monitor.sh`, `eas_generator.py`) |
+| `numpy` | Waveform and IQ signal generation (`eas_generator.py`) |
+| Audio backend | Playback for live listening — see Audio Backends below |
+
+### Optional Software Requirements
+
+| Component | Purpose |
+|-----------|---------|
+| `hackrf-tools` | HackRF SDR support for RX and TX testing |
 
 ### Audio Backends (Choose One)
 
-| Package | Purpose |
-|---------|---------|
+| Component | Purpose |
+|-----------|---------|
 | `pw-play` (PipeWire) | Recommended for modern Linux systems |
 | `paplay` (PulseAudio) | Compatible with older setups |
 | `aplay` (ALSA) | Low-level fallback |
 
-### Complete Package List
+### Install Dependencies
 
-| Package | Required For | Purpose |
-|---------|--------------|---------|
-| `rtl-sdr` | Monitor & Live Listen | RF capture from RTL-SDR devices |
-| `multimon-ng` | Monitor & Generator | SAME/EAS header decoding |
-| `sox` | Monitor & Generator | Audio processing and WAV conversion |
-| `numpy` | Generator only | Waveform and IQ signal generation |
-| `hackrf-tools` | Generator only | HackRF SDR support for TX testing |
-| `pw-play` | Monitor & Live Listen | Modern audio playback |
-| `paplay` | Monitor & Live Listen | PulseAudio audio playback |
-| `aplay/alsa-utils` | Monitor & Live Listen | Legacy/fallback audio output |
+**DragonOS** - All dependencies are pre-installed
 
-## Dependencies
+**Arch**
+```bash
+sudo pacman -S rtl-sdr multimon-ng sox python-numpy hackrf pipewire-pulse alsa-utils
+```
 
-| Script | Core Dependencies | Optional Dependencies |
-|--------|-------------------|----------------------|
-| `eas_monitor.sh` | `rtl-sdr` `multimon-ng` `sox` | `hackrf-tools` `audio backend` |
-| `eas_generator.py` | `numpy` `multimon-ng` `sox` | `hackrf-tools` |
-| `noaa_nwr_live_listen.sh` | `rtl-sdr` `audio backend` | `n/a` |
+**Debian / Raspberry Pi OS / Ubuntu**
+```bash
+sudo apt install rtl-sdr multimon-ng sox python3-numpy hackrf pulseaudio-utils alsa-utils
+```
+
+**Void Linux (x86_64) (x86_64-musl)**
+```bash
+sudo xbps-install -S rtl-sdr multimon-ng sox python3-numpy hackrf pulseaudio-utils alsa-utils
+```
 
 ## Integrity Checksums
 
