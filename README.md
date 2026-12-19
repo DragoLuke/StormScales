@@ -154,6 +154,7 @@ sudo xbps-install -S rtl-sdr multimon-ng sox python3-numpy hackrf pulseaudio-uti
 | `b0b4da3b6ae54ac8752d833c45ca571b5fa3c5235710ac82f640649f4e991e88` | `eas_capture_converter.py` |
 | `7a7e2b60d2cfe25692dc9031359804f6449a188ff99adb114056d652660f9159` | `eas_generator.py` |
 | `9b71e662b8a5cd735d7ba53c252b59d93a94e0f11be7ef328006a7a3867350fb` | `eas_monitor.sh` |
+| `35bda2835a5d7ebc4c4d5a98d6a142c8de0bcdb748406dd6c27315da98478ff0` | `stormscales.sh` |
 | `256a8c748fc9eeb079fd87e2dda277382df3445a6a09571f12c7986e7959e4af` | `fips_data_gen.sh` |
 | `8ac86bdcec47204f1669b06ac89650a5798dbed5b88bfc35a929616b1450e30b` | `noaa_nwr_live_listen.sh` |
 | `72038b7d2ce86f0cc755da8c528581da58ac2109897d62db743a155504db2bae` | `sort_nwr_station_listing.sh` |
