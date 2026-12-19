@@ -112,7 +112,7 @@ This project was created for educational and research purposes only, and as a pr
 | `multimon-ng` | SAME/EAS header decoding (`eas_monitor.sh`, `eas_generator.py`) |
 | `sox` | Audio processing and WAV conversion (`eas_monitor.sh`, `eas_generator.py`) |
 | `numpy` | Waveform and IQ signal generation (`eas_generator.py`) |
-| Audio backend | Playback for live listening — see Audio Backends below |
+| `Audio backend` | Playback for live listening — see Audio Backends below |
 
 ### Optional Software Requirements
 
