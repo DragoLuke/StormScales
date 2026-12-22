@@ -5,7 +5,7 @@
 # USA Persistent SAME/EAS Monitor
 # Target Environment: Debian/KDE OR DragonOS
 # License: GNU General Public License v3.0 (GPL-3.0-or-later)
-# Dependencies: rtl-sdr, multimon-ng, sox, alsa-utils, pw-play, paplay
+# Dependencies: rtl-sdr, multimon-ng, sox, alsa-utils, pw-play, paplay, curl
 # Description: Continuously monitors a NOAA Weather Radio transmitter
 #              via RTL-SDR, decodes EAS/SAME headers with multimon-ng,
 #              and captures full EAS transmissions (with pre-roll
@@ -59,6 +59,8 @@
 #   - Optional: Test alarm for test codes (RWT/RMT/NPT/DMO)
 #   - Optional: Audio enabled/disabled for headless systems
 #   - Input Validation: Rejects non-numeric and out-of-range entries
+#   - Optional: Live push notifications via ntfy (self-hosted or ntfy.sh)
+#     on SAME header decode — phone alerts seconds after the burst
 #
 # Date Organization:
 #   - Alerts saved in dated subdirectories (YYYY/MM_DD/)
@@ -70,6 +72,7 @@
 #   - multimon-ng (The 3 tested versions are 1.3.0, 1.3.1, and 1.4.1) — SAME/EAS decoding
 #   - sox — audio processing and WAV conversion
 #   - Optional: pw-play, play (sox), paplay/aplay for alert/eom sound playback
+#   - Optional: curl — live ntfy push notifications
 # =======================================================================================================
 
 # ======================================================
@@ -122,6 +125,54 @@ ALERT_PLAY_SOUNDS_FILE="$TEMP_DATA_DIR/alert_play_sounds"
 ALERT_EOM_STATUS_FILE="$TEMP_DATA_DIR/alert_eom_status"
 
 SNAPSHOT_RAW="$TEMP_DATA_DIR/eas_snapshot.raw"
+
+# ======================================================
+# NTFY NOTIFICATIONS
+# ======================================================
+# Push EAS alerts to a phone via ntfy (self-hosted or ntfy.sh).
+#
+#   NTFY_AUTH=false  -> open server: anonymous publish, no credentials
+#   NTFY_AUTH=true   -> protected server (auth-default-access: deny-all):
+#                       publish with a token (tk_...)
+#
+# Token is created on the server with:
+#   ntfy token add --label="eas-relay" <username>
+# On the phone, the subscription needs the SAME credentials in
+# Settings -> Authentication, or it will silently receive nothing.
+# ======================================================
+NTFY_ENABLED=false
+NTFY_URL="http://ntfy.sh" # or local server like 192.168.1.x:8080
+NTFY_TOPIC="EAS_ALERT" # example only — replace with your own:  openssl rand -hex 16  (anyone who knows the topic can read and post on ntfy.sh) 
+NTFY_AUTH=false # true on a deny-all server
+NTFY_TOKEN="" # tk_... (only used when NTFY_AUTH=true)
+NTFY_ALERTS_ON_TEST=false # RWT/RMT/NPT/DMO alerts
+NTFY_LOG="$TEMP_DATA_DIR/ntfy_send.log"
+
+ntfy_send() {
+    # args: title, priority, tags, body
+    if ! $NTFY_ENABLED; then return 0; fi
+    if [ -z "$NTFY_URL" ] || [ -z "$NTFY_TOPIC" ]; then return 0; fi
+    command -v curl &>/dev/null || return 0
+
+    # tolerate a trailing slash in user config
+    local url="${NTFY_URL%/}"
+    local title="$1" priority="$2" tags="$3" body="$4"
+    local -a args=(-sS -m 10 -H "Title: $title" -H "Priority: $priority")
+    [ -n "$tags" ] && args+=(-H "Tags: $tags")
+
+    if $NTFY_AUTH; then
+        if [ -n "$NTFY_TOKEN" ]; then
+            args+=(-H "Authorization: Bearer $NTFY_TOKEN")
+        else
+            # auth requested but no token: try anyway (harmless on an
+            # open server), and make the problem visible in the log
+            echo "$(date '+%F %T') WARNING: NTFY_AUTH=true but NTFY_TOKEN is empty" >>"$NTFY_LOG"
+        fi
+    fi
+
+    # backgrounded: a dead server, wrong IP, or offline PC never stalls decoding
+    curl "${args[@]}" --data-raw "$body" "$url/$NTFY_TOPIC" >>"$NTFY_LOG" 2>&1 &
+}
 
 # ======================================================
 # HARDWARE CONFIGURATION
@@ -1539,6 +1590,15 @@ eval "$RTL_FM_CMD -f $FREQUENCY -M fm -s 22050 -g $GAIN -l $SQUELCH -E deemp -F 
                     COUNTY_DISPLAY="$COUNTY_DISPLAY | $county_display ($fips)"
                 fi
             done
+
+            # --- LIVE NTFY PUSH ---
+            if ! $IS_TEST_ALERT || $NTFY_ALERTS_ON_TEST; then
+                ntfy_send "EAS: $TYPE_DISPLAY" "urgent" "rotating_light" \
+                    "$COUNTY_DISPLAY
+Intercepted: $INTERCEPT_TZ
+Station: $SOURCE_ID
+$CLEAN_EAS_STRING"
+            fi
 
             echo ""
             print_block_top
