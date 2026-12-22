@@ -64,6 +64,7 @@ This project was created for educational and research purposes only, and as a pr
 - RTL-SDR Monitor -> Auto-detects device disconnection and exits gracefully
 - Watchdog -> Auto-restarts drain & buffer manager on failure
 - Disk Monitor -> Runtime warnings at configurable threshold
+- Live Notifications -> Live SAME/EAS alerts with ntfy
 
 ### `eas_generator.py`
 
@@ -108,6 +109,7 @@ This project was created for educational and research purposes only, and as a pr
 | `multimon-ng` | SAME/EAS header decoding (`eas_monitor.sh`, `eas_generator.py`) |
 | `sox` | Audio processing and WAV conversion (`eas_monitor.sh`, `eas_generator.py`) |
 | `numpy` | Waveform and IQ signal generation (`eas_generator.py`) |
+| `curl` | Push notifications to ntfy (`eas_monitor.sh`) |
 | `Audio backend` | Playback for live listening — see Audio Backends below |
 
 ### Optional Software Requirements
@@ -130,17 +132,17 @@ This project was created for educational and research purposes only, and as a pr
 
 **Arch**
 ```bash
-sudo pacman -S rtl-sdr multimon-ng sox python-numpy hackrf pipewire-pulse alsa-utils
+sudo pacman -S rtl-sdr multimon-ng sox python-numpy hackrf curl pipewire-pulse alsa-utils
 ```
 
 **Debian / Raspberry Pi OS / Ubuntu**
 ```bash
-sudo apt install rtl-sdr multimon-ng sox python3-numpy hackrf pulseaudio-utils alsa-utils
+sudo apt install rtl-sdr multimon-ng sox python3-numpy hackrf curl pulseaudio-utils alsa-utils
 ```
 
 **Void Linux (x86_64) (x86_64-musl)**
 ```bash
-sudo xbps-install -S rtl-sdr multimon-ng sox python3-numpy hackrf pulseaudio-utils alsa-utils
+sudo xbps-install -S rtl-sdr multimon-ng sox python3-numpy hackrf curl pulseaudio-utils alsa-utils
 ```
 
 ## Integrity Checksums
@@ -149,6 +151,7 @@ sudo xbps-install -S rtl-sdr multimon-ng sox python3-numpy hackrf pulseaudio-uti
 |---------|--------|
 | `b0b4da3b6ae54ac8752d833c45ca571b5fa3c5235710ac82f640649f4e991e88` | `eas_capture_converter.py` |
 | `7a7e2b60d2cfe25692dc9031359804f6449a188ff99adb114056d652660f9159` | `eas_generator.py` |
+| `738b0828247fdcdf6e45e9c4422d3ff0b957bcb6dcc807e02177fde253bb7f44` | `wea_generator.py` |
 | `9b71e662b8a5cd735d7ba53c252b59d93a94e0f11be7ef328006a7a3867350fb` | `eas_monitor.sh` |
 | `35bda2835a5d7ebc4c4d5a98d6a142c8de0bcdb748406dd6c27315da98478ff0` | `stormscales.sh` |
 | `256a8c748fc9eeb079fd87e2dda277382df3445a6a09571f12c7986e7959e4af` | `fips_data_gen.sh` |
